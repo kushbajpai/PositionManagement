@@ -1,6 +1,6 @@
 # Trade Position Service
 
-![ci](https://github.com/kushbajpai/PositionManagement/actions/workflows/ci.yml/badge.svg) ![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Flyway-336791) ![Angular](https://img.shields.io/badge/Angular-20-DD0031) ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
+![ci](https://github.com/kushbajpai/trade-position-service/actions/workflows/ci.yml/badge.svg) ![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Flyway-336791) ![Angular](https://img.shields.io/badge/Angular-20-DD0031) ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
 
 A Spring Boot service that turns a stream of trade transactions into **net positions per security**. Trades get inserted, amended and cancelled, and those messages can arrive **out of order, twice, or concurrently**. The service always ends with the same correct positions.
 
@@ -80,7 +80,7 @@ curl -X POST localhost:8080/api/transactions -H 'Content-Type: application/json'
 Errors are problem details:
 
 ```json
-{"type":"https://github.com/kushbajpai/PositionManagement#rules","title":"Transaction breaks a business rule",
+{"type":"https://github.com/kushbajpai/trade-position-service#rules","title":"Transaction breaks a business rule",
  "status":422,"detail":"INSERT must be version 1, got version 3","instance":"/api/transactions"}
 ```
 
