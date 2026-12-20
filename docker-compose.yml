@@ -1,0 +1,37 @@
+# Full stack: PostgreSQL, the Spring Boot API (http://localhost:8080) and the Angular UI (http://localhost:4200).
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: positions
+      POSTGRES_USER: positions
+      POSTGRES_PASSWORD: positions
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U positions -d positions"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./position-management
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DATABASE_URL: jdbc:postgresql://db:5432/positions
+      DATABASE_USER: positions
+      DATABASE_PASSWORD: positions
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  ui:
+    build: ./position-management-ui
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
