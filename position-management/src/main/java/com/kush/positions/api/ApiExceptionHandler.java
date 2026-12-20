@@ -24,7 +24,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail invalidInstruction(InvalidInstructionException e) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_ENTITY, e.getMessage());
         problem.setTitle("Transaction breaks a business rule");
-        problem.setType(URI.create("https://github.com/kushbajpai/PositionManagement#rules"));
+        problem.setType(URI.create("https://github.com/kushbajpai/trade-position-service#rules"));
         return problem;
     }
 
